@@ -10,33 +10,258 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as AvisosRouteImport } from './routes/avisos'
+import { Route as CondicionesServicioRouteImport } from './routes/condiciones-servicio'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as LineasRouteImport } from './routes/lineas'
+import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as ParadasRouteImport } from './routes/paradas'
+import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
+import { Route as PoliticaPrivacidadRouteImport } from './routes/politica-privacidad'
+import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
+import { Route as SobreNosotrosRouteImport } from './routes/sobre-nosotros'
+import { Route as GuiasIndexRouteImport } from './routes/guias.index'
+import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
+import { Route as LineaLineIdRouteImport } from './routes/linea.$lineId'
+import { Route as ParadaSlugRouteImport } from './routes/parada.$slug'
+import { Route as ApiPublicRealtimeRouteImport } from './routes/api/public/realtime'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvisoLegalRoute = AvisoLegalRouteImport.update({
+  id: '/aviso-legal',
+  path: '/aviso-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvisosRoute = AvisosRouteImport.update({
+  id: '/avisos',
+  path: '/avisos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CondicionesServicioRoute = CondicionesServicioRouteImport.update({
+  id: '/condiciones-servicio',
+  path: '/condiciones-servicio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LineasRoute = LineasRouteImport.update({
+  id: '/lineas',
+  path: '/lineas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParadasRoute = ParadasRouteImport.update({
+  id: '/paradas',
+  path: '/paradas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaCookiesRoute = PoliticaCookiesRouteImport.update({
+  id: '/politica-cookies',
+  path: '/politica-cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaPrivacidadRoute = PoliticaPrivacidadRouteImport.update({
+  id: '/politica-privacidad',
+  path: '/politica-privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
+  id: '/preguntas-frecuentes',
+  path: '/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreNosotrosRoute = SobreNosotrosRouteImport.update({
+  id: '/sobre-nosotros',
+  path: '/sobre-nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasIndexRoute = GuiasIndexRouteImport.update({
+  id: '/guias/',
+  path: '/guias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasSlugRoute = GuiasSlugRouteImport.update({
+  id: '/guias/$slug',
+  path: '/guias/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LineaLineIdRoute = LineaLineIdRouteImport.update({
+  id: '/linea/$lineId',
+  path: '/linea/$lineId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParadaSlugRoute = ParadaSlugRouteImport.update({
+  id: '/parada/$slug',
+  path: '/parada/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRealtimeRoute = ApiPublicRealtimeRouteImport.update({
+  id: '/api/public/realtime',
+  path: '/api/public/realtime',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/avisos': typeof AvisosRoute
+  '/condiciones-servicio': typeof CondicionesServicioRoute
+  '/contacto': typeof ContactoRoute
+  '/lineas': typeof LineasRoute
+  '/mapa': typeof MapaRoute
+  '/paradas': typeof ParadasRoute
+  '/politica-cookies': typeof PoliticaCookiesRoute
+  '/politica-privacidad': typeof PoliticaPrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/guias/$slug': typeof GuiasSlugRoute
+  '/linea/$lineId': typeof LineaLineIdRoute
+  '/parada/$slug': typeof ParadaSlugRoute
+  '/guias/': typeof GuiasIndexRoute
+  '/api/public/realtime': typeof ApiPublicRealtimeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/avisos': typeof AvisosRoute
+  '/condiciones-servicio': typeof CondicionesServicioRoute
+  '/contacto': typeof ContactoRoute
+  '/lineas': typeof LineasRoute
+  '/mapa': typeof MapaRoute
+  '/paradas': typeof ParadasRoute
+  '/politica-cookies': typeof PoliticaCookiesRoute
+  '/politica-privacidad': typeof PoliticaPrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/guias/$slug': typeof GuiasSlugRoute
+  '/linea/$lineId': typeof LineaLineIdRoute
+  '/parada/$slug': typeof ParadaSlugRoute
+  '/guias': typeof GuiasIndexRoute
+  '/api/public/realtime': typeof ApiPublicRealtimeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/avisos': typeof AvisosRoute
+  '/condiciones-servicio': typeof CondicionesServicioRoute
+  '/contacto': typeof ContactoRoute
+  '/lineas': typeof LineasRoute
+  '/mapa': typeof MapaRoute
+  '/paradas': typeof ParadasRoute
+  '/politica-cookies': typeof PoliticaCookiesRoute
+  '/politica-privacidad': typeof PoliticaPrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/guias/$slug': typeof GuiasSlugRoute
+  '/linea/$lineId': typeof LineaLineIdRoute
+  '/parada/$slug': typeof ParadaSlugRoute
+  '/guias/': typeof GuiasIndexRoute
+  '/api/public/realtime': typeof ApiPublicRealtimeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/aviso-legal'
+    | '/avisos'
+    | '/condiciones-servicio'
+    | '/contacto'
+    | '/lineas'
+    | '/mapa'
+    | '/paradas'
+    | '/politica-cookies'
+    | '/politica-privacidad'
+    | '/preguntas-frecuentes'
+    | '/sobre-nosotros'
+    | '/guias/$slug'
+    | '/linea/$lineId'
+    | '/parada/$slug'
+    | '/guias/'
+    | '/api/public/realtime'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/aviso-legal'
+    | '/avisos'
+    | '/condiciones-servicio'
+    | '/contacto'
+    | '/lineas'
+    | '/mapa'
+    | '/paradas'
+    | '/politica-cookies'
+    | '/politica-privacidad'
+    | '/preguntas-frecuentes'
+    | '/sobre-nosotros'
+    | '/guias/$slug'
+    | '/linea/$lineId'
+    | '/parada/$slug'
+    | '/guias'
+    | '/api/public/realtime'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/aviso-legal'
+    | '/avisos'
+    | '/condiciones-servicio'
+    | '/contacto'
+    | '/lineas'
+    | '/mapa'
+    | '/paradas'
+    | '/politica-cookies'
+    | '/politica-privacidad'
+    | '/preguntas-frecuentes'
+    | '/sobre-nosotros'
+    | '/guias/$slug'
+    | '/linea/$lineId'
+    | '/parada/$slug'
+    | '/guias/'
+    | '/api/public/realtime'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AvisoLegalRoute: typeof AvisoLegalRoute
+  AvisosRoute: typeof AvisosRoute
+  CondicionesServicioRoute: typeof CondicionesServicioRoute
+  ContactoRoute: typeof ContactoRoute
+  LineasRoute: typeof LineasRoute
+  MapaRoute: typeof MapaRoute
+  ParadasRoute: typeof ParadasRoute
+  PoliticaCookiesRoute: typeof PoliticaCookiesRoute
+  PoliticaPrivacidadRoute: typeof PoliticaPrivacidadRoute
+  PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  SobreNosotrosRoute: typeof SobreNosotrosRoute
+  GuiasSlugRoute: typeof GuiasSlugRoute
+  LineaLineIdRoute: typeof LineaLineIdRoute
+  ParadaSlugRoute: typeof ParadaSlugRoute
+  GuiasIndexRoute: typeof GuiasIndexRoute
+  ApiPublicRealtimeRoute: typeof ApiPublicRealtimeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +273,147 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aviso-legal': {
+      id: '/aviso-legal'
+      path: '/aviso-legal'
+      fullPath: '/aviso-legal'
+      preLoaderRoute: typeof AvisoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avisos': {
+      id: '/avisos'
+      path: '/avisos'
+      fullPath: '/avisos'
+      preLoaderRoute: typeof AvisosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/condiciones-servicio': {
+      id: '/condiciones-servicio'
+      path: '/condiciones-servicio'
+      fullPath: '/condiciones-servicio'
+      preLoaderRoute: typeof CondicionesServicioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lineas': {
+      id: '/lineas'
+      path: '/lineas'
+      fullPath: '/lineas'
+      preLoaderRoute: typeof LineasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paradas': {
+      id: '/paradas'
+      path: '/paradas'
+      fullPath: '/paradas'
+      preLoaderRoute: typeof ParadasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-cookies': {
+      id: '/politica-cookies'
+      path: '/politica-cookies'
+      fullPath: '/politica-cookies'
+      preLoaderRoute: typeof PoliticaCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-privacidad': {
+      id: '/politica-privacidad'
+      path: '/politica-privacidad'
+      fullPath: '/politica-privacidad'
+      preLoaderRoute: typeof PoliticaPrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preguntas-frecuentes': {
+      id: '/preguntas-frecuentes'
+      path: '/preguntas-frecuentes'
+      fullPath: '/preguntas-frecuentes'
+      preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre-nosotros': {
+      id: '/sobre-nosotros'
+      path: '/sobre-nosotros'
+      fullPath: '/sobre-nosotros'
+      preLoaderRoute: typeof SobreNosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias/': {
+      id: '/guias/'
+      path: '/guias'
+      fullPath: '/guias/'
+      preLoaderRoute: typeof GuiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias/$slug': {
+      id: '/guias/$slug'
+      path: '/guias/$slug'
+      fullPath: '/guias/$slug'
+      preLoaderRoute: typeof GuiasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/linea/$lineId': {
+      id: '/linea/$lineId'
+      path: '/linea/$lineId'
+      fullPath: '/linea/$lineId'
+      preLoaderRoute: typeof LineaLineIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parada/$slug': {
+      id: '/parada/$slug'
+      path: '/parada/$slug'
+      fullPath: '/parada/$slug'
+      preLoaderRoute: typeof ParadaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/realtime': {
+      id: '/api/public/realtime'
+      path: '/api/public/realtime'
+      fullPath: '/api/public/realtime'
+      preLoaderRoute: typeof ApiPublicRealtimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AvisoLegalRoute: AvisoLegalRoute,
+  AvisosRoute: AvisosRoute,
+  CondicionesServicioRoute: CondicionesServicioRoute,
+  ContactoRoute: ContactoRoute,
+  LineasRoute: LineasRoute,
+  MapaRoute: MapaRoute,
+  ParadasRoute: ParadasRoute,
+  PoliticaCookiesRoute: PoliticaCookiesRoute,
+  PoliticaPrivacidadRoute: PoliticaPrivacidadRoute,
+  PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  SobreNosotrosRoute: SobreNosotrosRoute,
+  GuiasSlugRoute: GuiasSlugRoute,
+  LineaLineIdRoute: LineaLineIdRoute,
+  ParadaSlugRoute: ParadaSlugRoute,
+  GuiasIndexRoute: GuiasIndexRoute,
+  ApiPublicRealtimeRoute: ApiPublicRealtimeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
