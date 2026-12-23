@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as AvisosRouteImport } from './routes/avisos'
 import { Route as CondicionesServicioRouteImport } from './routes/condiciones-servicio'
@@ -40,6 +41,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AvisoLegalRoute = AvisoLegalRouteImport.update({
@@ -148,6 +154,7 @@ const ApiPublicGtfsRtVehiclePositionsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/app': typeof AppRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRoute
   '/condiciones-servicio': typeof CondicionesServicioRoute
@@ -172,6 +179,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/app': typeof AppRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRoute
   '/condiciones-servicio': typeof CondicionesServicioRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/app': typeof AppRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRoute
   '/condiciones-servicio': typeof CondicionesServicioRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/app'
     | '/aviso-legal'
     | '/avisos'
     | '/condiciones-servicio'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/app'
     | '/aviso-legal'
     | '/avisos'
     | '/condiciones-servicio'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/app'
     | '/aviso-legal'
     | '/avisos'
     | '/condiciones-servicio'
@@ -296,6 +308,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  AppRoute: typeof AppRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   AvisosRoute: typeof AvisosRoute
   CondicionesServicioRoute: typeof CondicionesServicioRoute
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aviso-legal': {
@@ -480,6 +500,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  AppRoute: AppRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   AvisosRoute: AvisosRoute,
   CondicionesServicioRoute: CondicionesServicioRoute,

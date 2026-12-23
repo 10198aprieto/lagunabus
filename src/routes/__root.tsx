@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -83,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "LagunaBus — Autobuses de Laguna de Duero en tiempo real" },
       { name: "description", content: "Llegadas al minuto, mapa en vivo, horarios y avisos del autobús entre Laguna de Duero y Valladolid." },
       { name: "author", content: "LagunaBus - Proyecto independiente" },
@@ -130,16 +131,24 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // /app es una pantalla tipo aplicación: lleva su propia cabecera y su menú inferior.
+  const appShell = useRouterState({ select: (state) => state.location.pathname === "/app" });
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("lagunabus_theme");
+    const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <main id="contenido" className="flex-1">
+        {appShell ? null : <SiteHeader />}
+        <main id="contenido" className="flex flex-1 flex-col">
           <Outlet />
         </main>
-        <SiteFooter />
+        {appShell ? null : <SiteFooter />}
       </div>
       <Toaster richColors position="top-center" />
     </QueryClientProvider>

@@ -11,6 +11,7 @@ const ROWS = [
   ["Cookie de alojamiento", "Técnica · proveedor de alojamiento", "Garantizar que todas las páginas que cargas provienen de la misma versión del sitio.", "Hasta 7 días"],
   ["lagunabus-admin", "Técnica · 1ª parte", "Permitir el acceso al panel privado de administración.", "Sesión (máx. 12 horas)"],
   ["lagunabus_favorites", "Técnica · 1ª parte (localStorage)", "Almacenar localmente las paradas favoritas guardadas por el usuario.", "Hasta que el usuario las borre"],
+  ["lagunabus_cards", "Técnica · 1ª parte (localStorage)", "Almacenar localmente las tarjetas Buscyl guardadas por el usuario en la app.", "Hasta que el usuario las borre"],
   ["lagunabus_theme", "Técnica · 1ª parte (localStorage)", "Recordar si el usuario prefiere el tema claro u oscuro.", "Hasta que el usuario lo borre"],
 ] as const;
 
@@ -97,7 +98,7 @@ function CookiesPage() {
       </ul>
       <p>
         La desactivación total de las cookies técnicas puede impedir el correcto funcionamiento de algunas funcionalidades del
-        sitio, como el guardado de paradas favoritas.
+        sitio, como el guardado de paradas favoritas o de tarjetas Buscyl.
       </p>
 
       <h2>6. Cambios en la política</h2>

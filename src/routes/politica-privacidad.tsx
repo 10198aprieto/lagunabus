@@ -100,8 +100,10 @@ function PrivacyPage() {
           responderte.
         </li>
         <li>
-          <strong>Datos guardados en tu dispositivo:</strong> tus paradas favoritas y tu preferencia de tema claro u oscuro.
-          Se quedan en tu navegador y puedes borrarlos limpiando sus datos.
+          <strong>Datos guardados en tu dispositivo:</strong> tus paradas favoritas, tus tarjetas Buscyl (el nombre que les
+          pongas y el contenido de su QR) y tu preferencia de tema claro u oscuro. Se quedan en tu navegador y puedes
+          borrarlos limpiando sus datos. Las fotos que uses para leer el QR se procesan en tu dispositivo y no se envían ni
+          se guardan.
         </li>
         <li>
           <strong>Acceso de administración:</strong> una cookie de sesión para el panel privado, que solo usa el titular.

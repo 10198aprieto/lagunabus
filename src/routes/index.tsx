@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, HelpCircle, Info, LocateFixed, MapPin, Route as RouteIcon, Star } from "lucide-react";
+import { ArrowRight, BookOpen, HelpCircle, Info, LocateFixed, MapPin, Route as RouteIcon, Smartphone, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ArrivalsList, LiveStatus, useStopArrivals } from "@/components/arrivals";
 import { LiveMap } from "@/components/live-map";
@@ -57,6 +57,16 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 px-6 text-base font-bold">
+              <Link to="/app">
+                <Smartphone className="size-4" /> Abrir app
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-12 border-ink-foreground/30 bg-transparent px-6 text-base font-bold text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"
+            >
               <Link to="/mapa">
                 Ver mapa en vivo <ArrowRight className="size-4" />
               </Link>

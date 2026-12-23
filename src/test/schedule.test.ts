@@ -76,3 +76,16 @@ describe("avisos", () => {
     expect(isNoticeActive({ ...base, ends_at: "2026-12-23T09:30:00Z" }, now)).toBe(false);
   });
 });
+
+describe("tarjeta Buscyl", () => {
+  it("el número escrito a mano son exactamente 6 cifras", async () => {
+    const { normalizeCardContent } = await import("@/lib/cards");
+    expect(normalizeCardContent(" 123456 ", "number")).toBe("123456");
+    expect(normalizeCardContent("12345", "number")).toBeNull();
+    expect(normalizeCardContent("1234567", "number")).toBeNull();
+    expect(normalizeCardContent("12a456", "number")).toBeNull();
+    // Lo leído de un QR se guarda tal cual, sea cual sea su formato.
+    expect(normalizeCardContent("BUSCYL:abc-123", "qr")).toBe("BUSCYL:abc-123");
+    expect(normalizeCardContent("   ", "qr")).toBeNull();
+  });
+});
