@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "baf5f6e2-9408-44cf-8c80-603ff177f0d0",
+  "asset_id": "185fb560-cc2d-404d-9d7d-ad1bbb9771c3",
   "project_id": "19a4ed21-85fd-408c-a6f9-7c2fe16f3a3a",
-  "url": "/__l5e/assets-v1/baf5f6e2-9408-44cf-8c80-603ff177f0d0/gtfs-laguna-de-duero.zip",
-  "r2_key": "a/v1/19a4ed21-85fd-408c-a6f9-7c2fe16f3a3a/baf5f6e2-9408-44cf-8c80-603ff177f0d0/gtfs-laguna-de-duero.zip",
+  "url": "/__l5e/assets-v1/185fb560-cc2d-404d-9d7d-ad1bbb9771c3/gtfs-laguna-de-duero.zip",
+  "r2_key": "a/v1/19a4ed21-85fd-408c-a6f9-7c2fe16f3a3a/185fb560-cc2d-404d-9d7d-ad1bbb9771c3/gtfs-laguna-de-duero.zip",
   "original_filename": "gtfs-laguna-de-duero.zip",
-  "size": 28772,
+  "size": 28936,
   "content_type": "application/zip",
-  "created_at": "2026-12-23T17:58:39Z"
+  "created_at": "2026-12-23T18:17:48Z"
 }

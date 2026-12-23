@@ -84,10 +84,10 @@ function LegalNotice() {
 
       <h2>4. Origen de los datos</h2>
       <p>
-        Los horarios, líneas y paradas mostrados en este servicio proceden del GTFS estático publicado por el Ayuntamiento de
-        Laguna de Duero para el servicio de autobuses entre Laguna de Duero y Valladolid (Valladolid, España), operado por
-        Empresa Cabrero, S.A. Las posiciones de vehículos y las estimaciones de llegada se obtienen de los datos de la app
-        Buscyl de la Junta de Castilla y León.
+        Los horarios, líneas y paradas mostrados en este servicio proceden de un GTFS estático de elaboración propia de
+        LagunaBus sobre el servicio de autobuses entre Laguna de Duero y Valladolid (Valladolid, España), operado por
+        Empresa Cabrero, S.A.; no es un archivo oficial del Ayuntamiento ni del operador. Las posiciones de vehículos y las
+        estimaciones de llegada se obtienen de los datos de la app Buscyl de la Junta de Castilla y León.
       </p>
       <p>
         Este sitio no está afiliado, asociado, ni respaldado oficialmente por la Junta de Castilla y León, el Ayuntamiento de
@@ -124,8 +124,9 @@ function LegalNotice() {
 
       <h2>7. Uso permitido de los datos abiertos</h2>
       <p>
-        El punto de acceso en tiempo real (<code>/api/public/realtime</code>) y el archivo GTFS estático se ofrecen de forma
-        gratuita para su consumo en aplicaciones de información al viajero.
+        Los endpoints GTFS Realtime (<code>/api/public/gtfs-rt/*</code>), el punto de acceso en JSON (
+        <code>/api/public/realtime</code>) y el archivo GTFS estático se ofrecen de forma gratuita para su consumo en
+        aplicaciones de información al viajero (Google Maps, Transit, OpenTripPlanner, etc.).
       </p>
       <p>
         Se ruega un uso razonable del servicio, evitando peticiones excesivas que puedan sobrecargar la infraestructura o las

@@ -35,7 +35,7 @@ function TermsPage() {
 
       <h2>3. Origen y fiabilidad de la información</h2>
       <p>
-        Los horarios proceden del GTFS publicado por el Ayuntamiento de Laguna de Duero; la información en tiempo real procede
+        Los horarios proceden de un GTFS de elaboración propia de LagunaBus; la información en tiempo real procede
         de los datos de la app Buscyl de la Junta de Castilla y León, y las imágenes del mapa de OpenStreetMap.
       </p>
       <p>
@@ -76,7 +76,7 @@ function TermsPage() {
 
       <h2>7. Datos abiertos</h2>
       <p>
-        El punto de acceso <code>/api/public/realtime</code> y el archivo GTFS estático se ofrecen gratuitamente para
+        Los feeds GTFS Realtime (<code>/api/public/gtfs-rt/*</code>), el punto de acceso <code>/api/public/realtime</code> y el archivo GTFS estático se ofrecen gratuitamente para
         aplicaciones de información al viajero. A cambio se pide un uso razonable (sin peticiones excesivas), citar la fuente
         y no presentar los datos como oficiales del operador. El acceso puede limitarse o retirarse sin previo aviso.
       </p>

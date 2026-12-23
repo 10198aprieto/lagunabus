@@ -15,6 +15,8 @@ export type Stop = {
 
 export type Direction = {
   id: DirId;
+  /** route_id de este sentido en el GTFS */
+  route: string;
   headsign: string;
   stops: string[];
   shape: [number, number][];
@@ -29,12 +31,12 @@ export type Line = {
   dirs: Direction[];
 };
 
-export type Trip = { l: LineId; d: DirId; s: ServiceId; t: number[] };
+export type Trip = { id: string; l: LineId; d: DirId; s: ServiceId; t: number[] };
 
 type RtStop = { s: string; d: DirId | "both" };
 
 type Gtfs = {
-  agency: { name: string; url: string; phone: string; email: string };
+  agency: { id: string; name: string; url: string; phone: string; email: string };
   stops: Stop[];
   lines: Line[];
   services: Record<ServiceId, number[]>;

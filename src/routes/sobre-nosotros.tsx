@@ -26,8 +26,8 @@ function AboutPage() {
       </p>
       <h2>De dónde salen los datos</h2>
       <p>
-        Los horarios proceden del GTFS publicado por el Ayuntamiento de Laguna de Duero para el servicio que opera Empresa
-        Cabrero, S.A. Las posiciones de los autobuses y las previsiones de llegada proceden de la app Buscyl de la Junta de
+        Los horarios, las paradas y los recorridos están en un GTFS de elaboración propia de LagunaBus sobre el servicio que
+        opera Empresa Cabrero, S.A.; no es un archivo oficial del Ayuntamiento ni del operador. Las posiciones de los autobuses y las previsiones de llegada proceden de la app Buscyl de la Junta de
         Castilla y León. Los mapas son de OpenStreetMap.
       </p>
       <p>

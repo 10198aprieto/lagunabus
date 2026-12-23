@@ -26,7 +26,11 @@ import { Route as GuiasIndexRouteImport } from './routes/guias.index'
 import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
 import { Route as LineaLineIdRouteImport } from './routes/linea.$lineId'
 import { Route as ParadaSlugRouteImport } from './routes/parada.$slug'
+import { Route as ApiPublicGtfsDotzipRouteImport } from './routes/api/public/gtfs[.]zip'
 import { Route as ApiPublicRealtimeRouteImport } from './routes/api/public/realtime'
+import { Route as ApiPublicGtfsRtAlertsRouteImport } from './routes/api/public/gtfs-rt/alerts'
+import { Route as ApiPublicGtfsRtTripUpdatesRouteImport } from './routes/api/public/gtfs-rt/trip-updates'
+import { Route as ApiPublicGtfsRtVehiclePositionsRouteImport } from './routes/api/public/gtfs-rt/vehicle-positions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -113,11 +117,33 @@ const ParadaSlugRoute = ParadaSlugRouteImport.update({
   path: '/parada/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGtfsDotzipRoute = ApiPublicGtfsDotzipRouteImport.update({
+  id: '/api/public/gtfs.zip',
+  path: '/api/public/gtfs.zip',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRealtimeRoute = ApiPublicRealtimeRouteImport.update({
   id: '/api/public/realtime',
   path: '/api/public/realtime',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGtfsRtAlertsRoute = ApiPublicGtfsRtAlertsRouteImport.update({
+  id: '/api/public/gtfs-rt/alerts',
+  path: '/api/public/gtfs-rt/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGtfsRtTripUpdatesRoute =
+  ApiPublicGtfsRtTripUpdatesRouteImport.update({
+    id: '/api/public/gtfs-rt/trip-updates',
+    path: '/api/public/gtfs-rt/trip-updates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicGtfsRtVehiclePositionsRoute =
+  ApiPublicGtfsRtVehiclePositionsRouteImport.update({
+    id: '/api/public/gtfs-rt/vehicle-positions',
+    path: '/api/public/gtfs-rt/vehicle-positions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -137,7 +163,11 @@ export interface FileRoutesByFullPath {
   '/linea/$lineId': typeof LineaLineIdRoute
   '/parada/$slug': typeof ParadaSlugRoute
   '/guias/': typeof GuiasIndexRoute
+  '/api/public/gtfs.zip': typeof ApiPublicGtfsDotzipRoute
   '/api/public/realtime': typeof ApiPublicRealtimeRoute
+  '/api/public/gtfs-rt/alerts': typeof ApiPublicGtfsRtAlertsRoute
+  '/api/public/gtfs-rt/trip-updates': typeof ApiPublicGtfsRtTripUpdatesRoute
+  '/api/public/gtfs-rt/vehicle-positions': typeof ApiPublicGtfsRtVehiclePositionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -157,7 +187,11 @@ export interface FileRoutesByTo {
   '/linea/$lineId': typeof LineaLineIdRoute
   '/parada/$slug': typeof ParadaSlugRoute
   '/guias': typeof GuiasIndexRoute
+  '/api/public/gtfs.zip': typeof ApiPublicGtfsDotzipRoute
   '/api/public/realtime': typeof ApiPublicRealtimeRoute
+  '/api/public/gtfs-rt/alerts': typeof ApiPublicGtfsRtAlertsRoute
+  '/api/public/gtfs-rt/trip-updates': typeof ApiPublicGtfsRtTripUpdatesRoute
+  '/api/public/gtfs-rt/vehicle-positions': typeof ApiPublicGtfsRtVehiclePositionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -178,7 +212,11 @@ export interface FileRoutesById {
   '/linea/$lineId': typeof LineaLineIdRoute
   '/parada/$slug': typeof ParadaSlugRoute
   '/guias/': typeof GuiasIndexRoute
+  '/api/public/gtfs.zip': typeof ApiPublicGtfsDotzipRoute
   '/api/public/realtime': typeof ApiPublicRealtimeRoute
+  '/api/public/gtfs-rt/alerts': typeof ApiPublicGtfsRtAlertsRoute
+  '/api/public/gtfs-rt/trip-updates': typeof ApiPublicGtfsRtTripUpdatesRoute
+  '/api/public/gtfs-rt/vehicle-positions': typeof ApiPublicGtfsRtVehiclePositionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -200,7 +238,11 @@ export interface FileRouteTypes {
     | '/linea/$lineId'
     | '/parada/$slug'
     | '/guias/'
+    | '/api/public/gtfs.zip'
     | '/api/public/realtime'
+    | '/api/public/gtfs-rt/alerts'
+    | '/api/public/gtfs-rt/trip-updates'
+    | '/api/public/gtfs-rt/vehicle-positions'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -220,7 +262,11 @@ export interface FileRouteTypes {
     | '/linea/$lineId'
     | '/parada/$slug'
     | '/guias'
+    | '/api/public/gtfs.zip'
     | '/api/public/realtime'
+    | '/api/public/gtfs-rt/alerts'
+    | '/api/public/gtfs-rt/trip-updates'
+    | '/api/public/gtfs-rt/vehicle-positions'
   id:
     | '__root__'
     | '/'
@@ -240,7 +286,11 @@ export interface FileRouteTypes {
     | '/linea/$lineId'
     | '/parada/$slug'
     | '/guias/'
+    | '/api/public/gtfs.zip'
     | '/api/public/realtime'
+    | '/api/public/gtfs-rt/alerts'
+    | '/api/public/gtfs-rt/trip-updates'
+    | '/api/public/gtfs-rt/vehicle-positions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -261,7 +311,11 @@ export interface RootRouteChildren {
   LineaLineIdRoute: typeof LineaLineIdRoute
   ParadaSlugRoute: typeof ParadaSlugRoute
   GuiasIndexRoute: typeof GuiasIndexRoute
+  ApiPublicGtfsDotzipRoute: typeof ApiPublicGtfsDotzipRoute
   ApiPublicRealtimeRoute: typeof ApiPublicRealtimeRoute
+  ApiPublicGtfsRtAlertsRoute: typeof ApiPublicGtfsRtAlertsRoute
+  ApiPublicGtfsRtTripUpdatesRoute: typeof ApiPublicGtfsRtTripUpdatesRoute
+  ApiPublicGtfsRtVehiclePositionsRoute: typeof ApiPublicGtfsRtVehiclePositionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -385,11 +439,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParadaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/gtfs.zip': {
+      id: '/api/public/gtfs.zip'
+      path: '/api/public/gtfs.zip'
+      fullPath: '/api/public/gtfs.zip'
+      preLoaderRoute: typeof ApiPublicGtfsDotzipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/realtime': {
       id: '/api/public/realtime'
       path: '/api/public/realtime'
       fullPath: '/api/public/realtime'
       preLoaderRoute: typeof ApiPublicRealtimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/gtfs-rt/alerts': {
+      id: '/api/public/gtfs-rt/alerts'
+      path: '/api/public/gtfs-rt/alerts'
+      fullPath: '/api/public/gtfs-rt/alerts'
+      preLoaderRoute: typeof ApiPublicGtfsRtAlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/gtfs-rt/trip-updates': {
+      id: '/api/public/gtfs-rt/trip-updates'
+      path: '/api/public/gtfs-rt/trip-updates'
+      fullPath: '/api/public/gtfs-rt/trip-updates'
+      preLoaderRoute: typeof ApiPublicGtfsRtTripUpdatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/gtfs-rt/vehicle-positions': {
+      id: '/api/public/gtfs-rt/vehicle-positions'
+      path: '/api/public/gtfs-rt/vehicle-positions'
+      fullPath: '/api/public/gtfs-rt/vehicle-positions'
+      preLoaderRoute: typeof ApiPublicGtfsRtVehiclePositionsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -413,7 +495,11 @@ const rootRouteChildren: RootRouteChildren = {
   LineaLineIdRoute: LineaLineIdRoute,
   ParadaSlugRoute: ParadaSlugRoute,
   GuiasIndexRoute: GuiasIndexRoute,
+  ApiPublicGtfsDotzipRoute: ApiPublicGtfsDotzipRoute,
   ApiPublicRealtimeRoute: ApiPublicRealtimeRoute,
+  ApiPublicGtfsRtAlertsRoute: ApiPublicGtfsRtAlertsRoute,
+  ApiPublicGtfsRtTripUpdatesRoute: ApiPublicGtfsRtTripUpdatesRoute,
+  ApiPublicGtfsRtVehiclePositionsRoute: ApiPublicGtfsRtVehiclePositionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

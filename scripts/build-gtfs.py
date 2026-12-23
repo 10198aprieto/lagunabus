@@ -69,10 +69,12 @@ for t in trips_raw:
     if key in patterns:
         assert patterns[key]["stops"] == seq, f"patrón distinto en {t['trip_id']}"
     else:
-        patterns[key] = {"stops": seq, "shape": shapes[t["shape_id"]]}
+        patterns[key] = {"route": t["route_id"], "stops": seq, "shape": shapes[t["shape_id"]]}
+    # El feed GTFS-RT numera las paradas como posición + 1.
+    assert [int(r["stop_sequence"]) for r in rows] == list(range(1, len(rows) + 1)), t["trip_id"]
     times = [secs(r["departure_time"]) for r in rows]
     times[-1] = secs(rows[-1]["arrival_time"])
-    trips.append({"l": line, "d": d, "s": t["service_id"], "t": times})
+    trips.append({"id": t["trip_id"], "l": line, "d": d, "s": t["service_id"], "t": times})
 trips.sort(key=lambda t: (t["l"], t["d"], t["s"], t["t"][0]))
 
 lines = []
@@ -100,7 +102,7 @@ for m in rd(M + "stops.txt"):
 rt = {"route": rd(M + "routes.txt")[0]["route_id"], "stops": rt_stops, "patterns": m_trips}
 
 agency = rd(L + "agency.txt")[0]
-out = {"agency": {"name": agency["agency_name"], "url": agency["agency_url"], "phone": agency["agency_phone"], "email": agency["agency_email"]},
+out = {"agency": {"id": agency["agency_id"], "name": agency["agency_name"], "url": agency["agency_url"], "phone": agency["agency_phone"], "email": agency["agency_email"]},
        "stops": stops, "lines": lines, "services": services, "trips": trips, "rt": rt}
 json.dump(out, open("src/data/gtfs.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(stops), "paradas ·", len(trips), "viajes ·", len(rt_stops), "paradas con tiempo real")

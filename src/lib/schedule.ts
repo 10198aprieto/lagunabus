@@ -13,13 +13,16 @@ export type Departure = {
 
 const DAY = 86_400_000;
 
-/** Los tres días de servicio que pueden tener buses circulando alrededor de `now`. */
-function serviceDays(now: Date) {
+/**
+ * Los tres días de servicio que pueden tener buses circulando alrededor de `now`.
+ * Con `holidays: false` se sigue solo el calendario del GTFS (lo que ve Google Transit).
+ */
+export function serviceDays(now: Date, { holidays = true }: { holidays?: boolean } = {}) {
   const today = madridDay(now);
   return [-1, 0, 1].map((offset) => {
     // Mediodía del día buscado: evita los saltos del cambio de hora.
     const day = madridDay(new Date(today.midnight + offset * DAY + DAY / 2));
-    return { midnight: day.midnight, service: serviceForDay(day) };
+    return { midnight: day.midnight, ymd: day.ymd, service: serviceForDay(day, holidays) };
   });
 }
 

@@ -61,7 +61,7 @@ export function SiteFooter() {
 
         <div className="mt-10 space-y-2 border-t border-ink-foreground/15 pt-6 text-xs text-ink-muted">
           <p>
-            Horarios del GTFS del Ayuntamiento de Laguna de Duero (servicio operado por Empresa Cabrero, S.A.) · Tiempo
+            Horarios: GTFS de elaboración propia de LagunaBus (servicio operado por Empresa Cabrero, S.A.) · Tiempo
             real obtenido de la app Buscyl de la Junta de Castilla y León · Mapas © colaboradores de OpenStreetMap
           </p>
           <p className="leading-relaxed">

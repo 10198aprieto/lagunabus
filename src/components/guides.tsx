@@ -218,36 +218,56 @@ export const GUIDES: Guide[] = [
     summary: "Para desarrolladores y apps: cómo usar los datos que publica LagunaBus.",
     body: () => (
       <>
-        <p>LagunaBus pone a disposición de cualquiera los mismos datos que usa la web.</p>
+        <p>
+          LagunaBus pone a disposición de cualquiera los mismos datos que usa la web, en los formatos que piden Google
+          Transit y el resto de aplicaciones de transporte.
+        </p>
         <h2>Horarios en GTFS</h2>
         <p>
-          El archivo GTFS contiene líneas, paradas, recorridos, calendario y horas de paso. Es el publicado por el
-          Ayuntamiento de Laguna de Duero.
-        </p>
-        <p>
-          <a href={gtfsZip.url} download="gtfs-laguna-de-duero.zip">
-            Descargar gtfs-laguna-de-duero.zip
-          </a>
-        </p>
-        <h2>Tiempo real</h2>
-        <p>
-          <code>GET /api/public/realtime</code> devuelve en JSON las posiciones de los autobuses y las previsiones de llegada,
-          ya traducidas a los identificadores de parada del GTFS anterior:
+          El archivo GTFS contiene líneas, paradas, recorridos, calendario y horas de paso. Es de elaboración propia de
+          LagunaBus, no un archivo oficial del Ayuntamiento ni del operador.
         </p>
         <ul>
           <li>
-            <code>vehicles</code>: <code>id</code>, <code>lat</code>, <code>lon</code>, <code>dir</code> («ida» hacia Laguna
-            de Duero, «vuelta» hacia Valladolid) y <code>ts</code> (instante en milisegundos).
+            Dirección estable: <code>/api/public/gtfs.zip</code>
           </li>
           <li>
-            <code>arrivals</code>: <code>stop</code> (stop_id del GTFS), <code>dir</code>, <code>time</code> (llegada prevista
-            en milisegundos) y <code>trip</code>.
-          </li>
-          <li>
-            <code>ok</code> indica si la fuente ha respondido y <code>ts</code>, cuándo se leyó por última vez.
+            <a href={gtfsZip.url} download="gtfs-laguna-de-duero.zip">
+              Descargar gtfs-laguna-de-duero.zip
+            </a>
           </li>
         </ul>
-        <p>Los datos en vivo proceden de la app Buscyl de la Junta de Castilla y León y se refrescan cada 10 segundos.</p>
+        <h2>Tiempo real en GTFS Realtime (Google Transit)</h2>
+        <p>
+          Tres feeds en formato Protocol Buffers (GTFS Realtime 2.0), que usan los mismos <code>trip_id</code>,{" "}
+          <code>route_id</code> y <code>stop_id</code> que el GTFS anterior:
+        </p>
+        <ul>
+          <li>
+            <code>/api/public/gtfs-rt/trip-updates</code>: hora prevista y retraso en cada parada de los viajes en curso.
+          </li>
+          <li>
+            <code>/api/public/gtfs-rt/vehicle-positions</code>: posición de cada autobús y, cuando se puede identificar, el
+            viaje que está haciendo.
+          </li>
+          <li>
+            <code>/api/public/gtfs-rt/alerts</code>: los avisos del servicio publicados en la web.
+          </li>
+        </ul>
+        <p>
+          Añade <code>?format=json</code> a cualquiera de los tres para verlo en JSON. Se refrescan cada 10 segundos.
+        </p>
+        <p>
+          La fuente en vivo (la app Buscyl de la Junta de Castilla y León) usa otros identificadores, así que cada viaje se
+          asigna al del horario del mismo sentido que más se le parece en hora. Si una previsión no encaja con ningún viaje
+          programado (más de 20 minutos de diferencia), no se publica.
+        </p>
+        <h2>Tiempo real en JSON sencillo</h2>
+        <p>
+          <code>GET /api/public/realtime</code> devuelve las posiciones (<code>vehicles</code>) y las previsiones por
+          parada (<code>arrivals</code>, con el <code>stop_id</code> del GTFS y la hora en milisegundos), sin asignar a
+          viajes.
+        </p>
         <h2>Condiciones</h2>
         <p>
           Uso gratuito y razonable: sin peticiones excesivas, citando la fuente y sin presentar los datos como oficiales del

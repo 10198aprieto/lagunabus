@@ -47,8 +47,8 @@ export function isHoliday(ymd: string): boolean {
 }
 
 /** Tipo de día (calendario del servicio) que corresponde a una fecha. */
-export function serviceForDay(day: Pick<MadridDay, "ymd" | "dow">): ServiceId {
-  if (isHoliday(day.ymd)) return "domingos_y_festivos";
+export function serviceForDay(day: Pick<MadridDay, "ymd" | "dow">, holidays = true): ServiceId {
+  if (holidays && isHoliday(day.ymd)) return "domingos_y_festivos";
   return SERVICE_ORDER.find((id) => services[id][day.dow] === 1) ?? "laborales";
 }
 
